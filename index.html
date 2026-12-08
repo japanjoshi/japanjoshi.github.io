@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan Joshi Portfolio</title>
+<meta name="claude:search" content="An interactive product designer portfolio of mobile apps and websites they designed and shipped alone. It opens on a tilting phone home screen of real app icons, then colour-banded case studies, mascots you can click, a draggable gallery of app designs, websites and a filterable wall of every app. Bold ultramarine studio-style personal site with a custom cursor and scroll motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal portfolio: warm, confident, playful where the work is playful
+   IDEA   a phone home screen of everything I've shipped; each app opens into its own coloured world
+   PICTURE a tilting home screen of real icons; colour bands per app; clickable mascots
+   COLOUR ultramarine field, white, near-black ink, peach accent; each case takes its app's colour
+   TYPE   Schibsted Grotesk 800 + Instrument Serif italic accents + Inter text
+   LAYOUT hero words left, phone right; bands alternate text and images; phone stacks title, phone, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1016);--ink:light-dark(#14151c,#eceef5);--soft:light-dark(#545a6c,#a9aec0);--line:light-dark(#e4e6ef,#262838);--panel:light-dark(#f3f4fa,#171925);--blue:#2a2bd4;--blue2:#1c1d9e;--peach:#ffb48a;--num:light-dark(#2a2bd4,#9d9eff);--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Schibsted Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,5.6vw,72px);font-weight:800}
+h2{font-size:clamp(32px,4vw,50px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+p{margin:0 0 14px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.lead{font-size:19px;line-height:1.55;color:var(--soft);max-width:38em;margin-top:16px}
+.no{font:600 14px Inter;color:var(--num);display:block;margin-bottom:14px}
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:50;mix-blend-mode:difference;transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s;display:none;place-items:center;font:600 12px Inter;color:#000}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
+@media(pointer:fine){.cur{display:grid}}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--blue) 92%,transparent);backdrop-filter:blur(10px);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap}
+nav b{font-family:"Schibsted Grotesk";font-size:18px;margin-right:auto;display:flex;gap:10px;align-items:center}
+nav b i{width:28px;height:28px;border-radius:8px;background:var(--peach);display:grid;place-items:center;font-style:normal;color:var(--blue2);font-size:13px;font-weight:800}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 0;opacity:.85;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--peach);scale:0 1;transform-origin:left;transition:scale .3s var(--ease)}
+nav a:hover::after,nav a.on::after{scale:1 1}
+nav a:hover,nav a.on{opacity:1}
+.prog{position:absolute;left:0;bottom:0;height:2px;background:var(--peach);width:0}
+.hero{background:var(--blue);color:#fff;padding-bottom:clamp(40px,5vw,72px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:60vw;height:60vw;right:-15vw;top:-20vw;border-radius:50%;background:radial-gradient(circle,#6c6dff 0%,transparent 65%);opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"t s" "f s";gap:0 clamp(28px,5vw,72px);align-items:center}
+.ht{grid-area:t}.stage{grid-area:s}.figs{grid-area:f}
+.hero h1 .it{color:var(--peach)}
+.rot{display:inline-grid;vertical-align:bottom}
+.rot span{grid-area:1/1;transition:opacity .45s,translate .45s var(--ease)}
+.rot span:not(.on){opacity:0;translate:0 .4em}
+.hero .lede{font-size:20px;line-height:1.5;max-width:31em;margin:22px 0 26px;color:#e3e4ff}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:var(--blue2);font-weight:600;text-decoration:none;margin:0 10px 10px 0;transition:translate .25s var(--ease),box-shadow .25s}
+.cta:hover{translate:0 -2px;box-shadow:0 10px 24px rgba(0,0,40,.3)}
+.cta.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.25)}
+.figs strong{display:block;font-family:"Schibsted Grotesk";font-size:clamp(30px,3.4vw,44px);font-weight:800;color:var(--peach);line-height:1;white-space:nowrap}
+.figs span{font-size:14.5px;color:#d9daff;line-height:1.35;display:block;margin-top:6px}
+.stage{perspective:1200px;justify-self:center;width:min(100%,400px)}
+.screen{aspect-ratio:9/17.5;border-radius:54px;padding:14px;background:#0d0e3a;box-shadow:0 40px 90px rgba(4,5,50,.6),inset 0 0 0 2px rgba(255,255,255,.14);transform-style:preserve-3d;transition:transform .3s ease-out}
+.screen .in{height:100%;border-radius:42px;padding:46px 20px 18px;background:radial-gradient(120% 80% at 20% 0%,#7475ff 0%,#3536d8 45%,#1c1d9e 100%);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.screen .in::before{content:"";position:absolute;top:12px;left:50%;translate:-50% 0;width:96px;height:28px;border-radius:20px;background:#0d0e3a}
+.screen .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);translate:var(--gx,0) 0;pointer-events:none}
+.time{position:absolute;top:15px;left:30px;font:600 14px Inter;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}
+.app{display:grid;justify-items:center;gap:5px;text-decoration:none;color:#fff;font-size:11px;line-height:1.1;text-align:center;background:none;border:0;padding:0;cursor:pointer;font-family:Inter}
+.app img{width:100%;aspect-ratio:1;border-radius:23%;box-shadow:0 4px 10px rgba(0,0,30,.3);transition:scale .25s var(--ease),translate .25s var(--ease)}
+.app:hover img{scale:1.12;translate:0 -3px}
+.app span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dock{margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px;border-radius:28px;background:rgba(255,255,255,.18)}
+.dock a img{width:100%;aspect-ratio:1;border-radius:23%;transition:scale .25s var(--ease)}
+.dock a:hover img{scale:1.12}
+.hint{text-align:center;font-size:13px;color:#c9caff;margin-top:14px}
+.mq{background:var(--blue2);overflow:hidden;padding:16px 0;border-block:1px solid rgba(255,255,255,.12)}
+.mq .tr{display:flex;gap:18px;width:max-content;animation:mq 60s linear infinite}
+.mq:hover .tr{animation-play-state:paused}
+.mq .tr div{display:flex;align-items:center;gap:10px;color:#fff;font:700 18px "Schibsted Grotesk";white-space:nowrap;padding-right:18px}
+.mq img{width:38px;height:38px;border-radius:10px}
+@keyframes mq{to{translate:-50% 0}}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.section-head .lead{margin:0}
+.case{--c-bg:var(--bg);--c-ink:var(--ink);--c-soft:var(--soft);--c-acc:var(--num);--c-panel:var(--panel);background:var(--c-bg);color:var(--c-ink)}
+.case .lead,.case .dec p,.case .top small{color:var(--c-soft)}
+.c-manifest{--c-bg:#170e2e;--c-ink:#f4efff;--c-soft:#c9bde6;--c-acc:#e7a4ff;--c-panel:#251845}
+.c-bloop{--c-bg:#e5f5e8;--c-ink:#0f3019;--c-soft:#3d5d45;--c-acc:#1f7a3a;--c-panel:#d2ecd8}
+.c-focus{--c-bg:#fff0e4;--c-ink:#3a1906;--c-soft:#7a4b2b;--c-acc:#c4560f;--c-panel:#ffe0c7}
+.c-pay{--c-bg:#eceefe;--c-ink:#14154a;--c-soft:#4b4e85;--c-acc:#2a2bd4;--c-panel:#dcdffc}
+.top{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.top img{width:68px;height:68px;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.top small{display:block;font-size:15px;margin-top:6px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.flip .cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.flip .txt{order:2}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin:24px 0}
+.facts div{background:var(--c-panel);border-radius:16px;padding:14px 16px}
+.facts b{display:block;font-family:"Schibsted Grotesk";font-size:26px;font-weight:800;color:var(--c-acc);line-height:1.1;white-space:nowrap}
+.facts span{font-size:14px;color:var(--c-soft);line-height:1.35;display:block;margin-top:3px}
+.lbl{font:700 15px "Schibsted Grotesk";color:var(--c-acc);margin:26px 0 10px}
+.dec{list-style:none;padding:0;margin:0;display:grid;gap:6px;counter-reset:d}
+.dec li{border-radius:16px;counter-increment:d;transition:background .25s}
+.dec li:hover{background:var(--c-panel)}
+.dec details{padding:12px 14px}
+.dec summary{list-style:none;display:grid;grid-template-columns:32px minmax(0,1fr) 20px;gap:12px;align-items:center;cursor:pointer}
+.dec summary::-webkit-details-marker{display:none}
+.dec summary::before{content:counter(d);width:30px;height:30px;border-radius:50%;background:var(--c-panel);display:grid;place-items:center;font:800 15px "Schibsted Grotesk";color:var(--c-acc)}
+.dec summary::after{content:"+";font:500 22px Inter;color:var(--c-acc);transition:rotate .3s var(--ease);justify-self:end}
+.dec details[open] summary::after{rotate:45deg}
+.dec h3{font-size:18px}
+.dec p{margin:8px 0 0 44px;font-size:16px}
+.learn{background:var(--c-panel);border-radius:16px;padding:16px 18px;margin-top:22px;font-size:16px}
+.learn b{font-family:"Schibsted Grotesk"}
+.vis{display:grid;gap:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.pair img,.trio img,.tilt{border-radius:22px}
+.tilt{transition:transform .35s var(--ease),box-shadow .35s}
+.tilt:hover{box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.ph{border-radius:26px;overflow:hidden;background:var(--c-panel)}
+.cap{font-size:14px;color:var(--c-soft,var(--soft));margin-top:8px}
+.mstat{background:var(--c-panel);border-radius:22px;padding:20px 22px}
+.mstat .big{font:800 clamp(60px,7vw,92px)/.95 "Schibsted Grotesk";color:var(--peach)}
+.mstat .row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.14);padding:10px 0;font-size:15px;flex-wrap:wrap}
+.mstat .row b{white-space:nowrap;font-family:"Schibsted Grotesk";font-size:18px}
+.quote{margin:14px 0 0;font-size:24px;line-height:1.3;color:#fff}
+.quote small{display:block;font:500 13px Inter;font-style:normal;color:var(--c-soft);margin-top:8px}
+.chart{background:#fff;border-radius:22px;padding:clamp(20px,3vw,30px);color:#14154a}
+.bars{display:grid;gap:22px;margin-top:20px}
+.bar .lab{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin-bottom:8px}
+.bar .lab span:last-child{color:var(--blue);white-space:nowrap}
+.track{position:relative;height:44px;border-radius:12px;background:#e6e7f4}
+.from,.to{position:absolute;top:0;bottom:0;left:0;border-radius:12px;transition:width 1.2s var(--ease)}
+.to{background:var(--blue)}
+.from{background:#b6b8da}
+.track em{position:absolute;top:50%;transform:translate(-100%,-50%);font-style:normal;font-weight:700;font-size:14px;color:#fff;white-space:nowrap;transition:opacity .4s .9s}
+.pre .to,.pre .from{width:0!important}
+.pre .track em{opacity:0}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:#4b4e85;margin-top:10px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#4b4e85;margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chars{background:var(--blue);color:#fff}
+.chars .lead{color:#dcdcff}.chars .no{color:var(--peach)}
+.cast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.who{border-radius:28px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:center}
+.who.milo{background:#e6f7e9;color:#123b1f}
+.who.scout{background:#fff0e3;color:#4a2208}
+.who h3{font-size:26px;margin-bottom:8px}
+.who p{margin:0 0 10px;font-size:16px}
+.pal{position:relative;background:none;border:0;padding:0;cursor:pointer;display:grid}
+.pal img{width:100%;aspect-ratio:1;object-fit:contain;transition:scale .3s var(--ease)}
+.pal:hover img{scale:1.05}
+.pal.boing img{animation:boing .6s var(--ease)}
+@keyframes boing{30%{scale:1.15 .88}60%{scale:.94 1.08}100%{scale:1}}
+.bubble{background:#fff;border-radius:18px;padding:12px 16px;font-size:16px;font-weight:500;position:relative;min-height:3.6em;display:flex;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.bubble::before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;background:#fff;rotate:45deg;translate:0 -50%}
+.bubble span{transition:opacity .2s}
+.tapme{font-size:13px;opacity:.75;margin-top:8px}
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 18px;scrollbar-width:none;cursor:grab}
+.gal::-webkit-scrollbar{display:none}
+.gal.drag{cursor:grabbing;scroll-snap-type:none}
+.gal figure{flex:0 0 clamp(230px,24vw,290px);margin:0;scroll-snap-align:start}
+.gal img.s{border-radius:24px;aspect-ratio:9/19.5;object-fit:cover;width:100%;background:var(--panel);user-select:none}
+.gal figcaption{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center;margin-top:12px}
+.gal figcaption img{width:42px;height:42px;border-radius:11px}
+.gal figcaption b{display:block;font-family:"Schibsted Grotesk";font-size:17px}
+.gal figcaption span{font-size:14px;color:var(--soft);line-height:1.35;display:block}
+.gnav{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:8px}
+.gnav .bar3{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden;max-width:240px;margin-right:auto}
+.gnav .bar3 i{display:block;height:100%;width:20%;background:var(--num);border-radius:3px}
+.gbtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer;transition:background .2s,scale .2s}
+.gbtn:hover{background:var(--panel);scale:1.06}
+.sites{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.site{border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);text-decoration:none;display:block}
+.site .bar2{display:flex;gap:6px;padding:10px 14px;align-items:center;font-size:13px;color:var(--soft)}
+.site .bar2 i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.site .bar2 span{margin-left:8px;overflow-wrap:anywhere}
+.site .shot{overflow:hidden;aspect-ratio:16/10}
+.site .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .6s var(--ease)}
+.site:hover .shot img{scale:1.04}
+.site div.t{padding:16px 18px}
+.site div.t p{margin:6px 0 0;color:var(--soft);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:22px 14px}
+.wall .app{color:var(--ink);font-size:13.5px;font-weight:500;cursor:default;transition:opacity .35s,scale .35s var(--ease)}
+.wall .app img{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.wall .app span{white-space:normal}
+.wall .app.dim{opacity:.15;scale:.9}
+.wall .app.flash img{animation:flash 1.1s var(--ease) 2}
+@keyframes flash{50%{scale:1.2;box-shadow:0 0 0 6px var(--peach)}}
+.process{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps div{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line);transition:translate .3s var(--ease),border-color .3s}
+.steps div:hover{translate:0 -4px;border-color:var(--num)}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;font:800 16px "Schibsted Grotesk";margin-bottom:14px}
+.steps h3{font-size:18px;margin-bottom:6px}
+.steps p{margin:0;color:var(--soft);font-size:15.5px}
+.about .cgrid{align-items:center}
+.about ul{padding-left:20px;margin:0;color:var(--soft)}
+.about li{margin-bottom:6px}
+.about .learn{--c-panel:var(--panel)}
+footer{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;position:relative}
+footer h2{font-size:clamp(40px,6vw,76px)}
+footer h2 .it{color:var(--peach)}
+footer p{color:#e0e1ff;font-size:19px;max-width:30em}
+.contact{display:grid;gap:10px}
+.contact a{color:#fff;text-underline-offset:4px;overflow-wrap:anywhere;font-size:17px}
+.copy{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--peach);color:var(--blue2);border:0;font:600 15px Inter;cursor:pointer;justify-self:start}
+.peek{position:absolute;right:max(5vw,16px);bottom:-36px;width:140px;transition:translate .5s var(--ease);pointer-events:none}
+footer:hover .peek{translate:0 -24px}
+.js .rv{opacity:0;translate:0 28px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.js .rv.in{opacity:1;translate:0 0}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.who{grid-template-columns:minmax(0,1fr)}.pal{max-width:220px}}
+@media(max-width:900px){.cgrid,.flip .cgrid,footer .wrap,.section-head,.cast,.sites{grid-template-columns:minmax(0,1fr)}.flip .txt{order:0}.peek{display:none}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "f"}.stage{width:min(100%,330px);margin-top:28px}.screen{aspect-ratio:9/15.5}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.h{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.grid{gap:12px 10px}.app{font-size:10px}.dec p{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.grid .app,.dock a{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*40ms + .2s)}@keyframes pop{from{scale:.3;opacity:0}}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;translate:none}.mq .tr{animation:none}.screen,.tilt,.rot span{transition:none}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<nav><div class="wrap"><b><i>JJ</i>Japan Joshi</b><a href="#work">Work</a><a href="#characters" class="h">Characters</a><a href="#range" class="h">Range</a><a href="#process" class="h">Process</a><a href="#contact">Contact</a></div><div class="prog" id="prog"></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="ht">
+      <h1>I design apps people open <span class="rot it" id="rot"><span class="on">every morning.</span><span aria-hidden="true">before bed.</span><span aria-hidden="true">on a bad day.</span><span aria-hidden="true">for years.</span></span></h1>
+      <p class="lede">I'm Japan, a product designer with 6+ years of building mobile apps from first idea to the App Store. On every app here I was the only designer and the only developer. I find the problem, make the calls, build it with AI, and stay with it after launch.</p>
+      <a class="cta" href="#work" data-cursor="Go">See selected work <span aria-hidden="true">↓</span></a><a class="cta alt" href="#contact">Get in touch</a>
+    </div>
+    <div class="stage">
+      <div class="screen" id="screen" aria-label="A phone home screen made of apps I designed and built">
+        <div class="in"><span class="time" id="clock">9:41</span>
+          <div class="grid" id="home"></div>
+          <div class="dock" id="dock"></div>
+        </div>
+      </div>
+      <p class="hint">Tap an app to find it below. The dock opens the case studies.</p>
+    </div>
+    <div class="figs">
+      <div><strong data-count="1" data-suf="M+">1M+</strong><span>downloads on Manifest</span></div>
+      <div><strong data-count="25" data-suf="+">25+</strong><span>apps designed and built</span></div>
+      <div><strong data-count="3" data-pre="~" data-suf="x">~3x</strong><span>revenue after a paywall redesign</span></div>
+      <div><strong>Solo</strong><span>design, build and release</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section class="band" id="work" style="padding-bottom:0">
+  <div class="wrap section-head rv"><div><span class="no">01 · Selected work</span><h2>Four stories, <span class="it">told plainly</span></h2></div><p class="lead">Each one follows the same shape: the problem, the decisions I made and why, what happened, and what I learned. One pattern runs through all of them: onboarding that starts with the person's problem, not the app's features. Tap any decision to read more.</p></div>
+</section>
+
+<article class="case c-manifest band">
+  <div class="wrap cgrid">
+    <div class="txt rv">
+      <div class="top"><img src="img/icons/manifest.jpg" alt="Manifest app icon"><div><h2>Manifest</h2><small>Daily goals, affirmations and vision boards · iOS and Android · 2022 to now</small></div></div>
+      <p class="lead" style="margin-top:0">A daily habit app lives or dies on one question: do people come back tomorrow? Most self-improvement apps get a burst of motivated installs and lose them within a week. I've spent four years making Manifest the exception.</p>
+      <div class="facts"><div><b data-count="1" data-suf="M+">1M+</b><span>downloads</span></div><div><b>~4x</b><span>daily users after the onboarding change</span></div><div><b data-count="4800" data-suf="+">4,800+</b><span>ratings across stores</span></div><div><b>~$1k</b><span>revenue a month</span></div></div>
+      <div class="lbl">What I did</div>
+      <ol class="dec">
+        <li><details open><summary><h3>Onboarding built around your problem</h3></summary><p>Onboarding asks what's getting in the way (negative thoughts, self-doubt, staying consistent) and what someone wants to change. Then it shows goals and affirmations matched to those answers, so people reach home with a practice that already fits them. Daily active users went from 125–175 to 550–675.</p></details></li>
+        <li><details><summary><h3>Ask for notifications at the right moment</h3></summary><p>The permission request moved from a cold system prompt to the step where people choose their morning and night times. Now it explains itself.</p></details></li>
+        <li><details><summary><h3>Streaks that forgive</h3></summary><p>A missed day used to wipe the streak, which is exactly when people quit. I added streak recovery and a reminder people can switch off.</p></details></li>
+        <li><details><summary><h3>One clear way to upgrade</h3></summary><p>I removed a discounted lifetime paywall and sent every upgrade path to one Pro page, with a small bonus after practice instead of a hard pitch.</p></details></li>
+      </ol>
+      <div class="learn"><b>What I learned:</b> retention comes from small, boring fixes. A burst of old notifications after a restore did more harm than any missing feature.</div>
+    </div>
+    <div class="vis rv">
+      <div><div class="trio" id="manifest-shots"><img class="tilt" src="img/shots/sim-manifest-1.jpg" alt="Manifest welcome: The future you desire starts here, with a lotus artwork and a Start my journey button"><img class="tilt" src="img/shots/sim-manifest-4.jpg" alt="Manifest onboarding: define your goals in the present tense, with a chosen goal highlighted in purple" loading="lazy"><img class="tilt" src="img/shots/manifest-phone.jpg" alt="Manifest home screen: primary goal card, a 111-day progress arc and a Start manifesting button" loading="lazy"></div><p class="cap">Welcome, a goal suggested from your answers and written as if it already happened, and the home screen it leads to. Captured from the live build.</p></div>
+      <div class="mstat">
+        <div class="big" data-count="1" data-suf="M+">1M+</div>
+        <p style="color:var(--c-soft);margin:6px 0 14px">downloads in 108+ countries, rated 4.8</p>
+        <div class="row"><span>Daily users, before / after onboarding</span><b>125–175 → 550–675</b></div>
+        <div class="row"><span>Google Play ratings</span><b>4,500+</b></div>
+        <div class="row"><span>App Store ratings</span><b>300+</b></div>
+        <div class="row"><span>Revenue, Android / iOS</span><b>~$600 / ~$400 a month</b></div>
+        <p class="quote it">"I use the app every day and it takes five minutes tops."<small>Play Store review</small></p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="case c-bloop flip band">
+  <div class="wrap cgrid">
+    <div class="txt rv">
+      <div class="top"><img src="img/icons/bloop.jpg" alt="Bloop app icon with Milo"><div><h2>Bloop</h2><small>Gut health log · iOS and Android · launched November 2026</small></div></div>
+      <p class="lead" style="margin-top:0">Logging bowel movements helps with IBS, medicines and doctor visits, but nobody wants to open an app about it. In competitor reviews, people kept saying they felt uncomfortable with how literally these apps were about poop, and with how they were portrayed.</p>
+      <div class="facts"><div><b>1–2 → 40+</b><span>daily users after the onboarding change</span></div><div><b data-count="17">17</b><span>mascot poses</span></div><div><b data-count="760" data-suf=" ms">760 ms</b><span>entrance, nothing loops</span></div></div>
+      <div class="lbl">What I did</div>
+      <ol class="dec">
+        <li><details open><summary><h3>Turned the awkward part into a friend</h3></summary><p>My first version, "Regular", avoided the problem with plum and porcelain and no character. It was discreet but still awkward. So I made Milo: not poop, but your gut, a friend you check in with.</p></details></li>
+        <li><details><summary><h3>Asked why they're here</h3></summary><p>The first onboarding went straight into the app, and only one or two people a day came back. I rebuilt it to ask why someone is tracking, then show how Bloop helps with exactly that reason. Daily users went from 1–2 to 40+.</p></details></li>
+        <li><details><summary><h3>Gave Milo rules, not just a face</h3></summary><p>Cheeky on logs, calm on sensitive health moments, never joking about symptoms. Reactions are never tied to health results, so he never seems to judge.</p></details></li>
+        <li><details><summary><h3>Answered one question on the main screen</h3></summary><p>"How long has it been, and is that normal for me?" One tap logs. Every detail is optional.</p></details></li>
+        <li><details><summary><h3>Timed the offer to the value</h3></summary><p>Logging stays free forever. The free Plus week starts when the first chart can be drawn, not at install.</p></details></li>
+      </ol>
+      <div class="learn"><b>What I learned:</b> being correct isn't enough. The calm version was right on paper, but people need a reason to open an app they'd rather not think about.</div>
+    </div>
+    <div class="vis rv">
+      <div class="ph"><img src="img/milo-poses.jpg" alt="Sheet of 17 Milo poses: a green pear-shaped character with a glowing gut, from happy and proud to sleepy and worried" loading="lazy"></div>
+      <div class="pair"><img class="tilt" src="img/bloop-normal.jpg" alt="Bloop screen: Is this normal for me? Milo summarises the usual gap, time and type" loading="lazy"><img class="tilt" src="img/bloop-milestones.jpg" alt="Bloop screen showing logging milestones" loading="lazy"></div>
+    </div>
+  </div>
+</article>
+
+<article class="case c-focus band">
+  <div class="wrap cgrid">
+    <div class="txt rv">
+      <div class="top"><img src="img/icons/focusdash.jpg" alt="FocusDash app icon with Scout the fox"><div><h2>FocusDash</h2><small>ADHD planner · iOS and Android · 2024 to now</small></div></div>
+      <p class="lead" style="margin-top:0">Most planners punish a bad day: the streak breaks, red badges pile up, and people with ADHD stop opening the app. FocusDash is built to still be on your side on the day everything slipped.</p>
+      <div class="facts"><div><b data-count="23">23</b><span>onboarding screens, cut twice</span></div><div><b data-count="7">7</b><span>trust issues found and fixed</span></div><div><b>0</b><span>guilt mechanics</span></div></div>
+      <div class="lbl">What I did</div>
+      <ol class="dec">
+        <li><details open><summary><h3>Forgiveness over punishment</h3></summary><p>Streaks can be saved. A missed day gets a kind word from Scout, the fox, not a reset.</p></details></li>
+        <li><details><summary><h3>Onboarding that asks about your problems</h3></summary><p>Onboarding used to ask how long a task takes. Watching how people used the app and reading ADHD research, I changed it to ask about their problems: what makes a task hard to start (boring, unclear, too big). That's what decides whether someone begins, and the app sets itself up around the answers.</p></details></li>
+        <li><details><summary><h3>A profile that tells you something new</h3></summary><p>The end of onboarding went from a readout of answers to one pattern, one line and one plan, then a pledge you sign with your finger.</p></details></li>
+        <li><details><summary><h3>Walked every paywall path</h3></summary><p>I mapped every entry point and found seven trust issues, like a paywall landing on top of a celebration. All fixed in 1.5.14.</p></details></li>
+      </ol>
+      <div class="learn"><b>What I learned:</b> traffic is still small, so I write the tests down before I run them. The research brief already decides what to test first.</div>
+    </div>
+    <div class="vis rv">
+      <div class="pair"><img class="tilt" src="img/focusdash-home.jpg" alt="FocusDash: The planner that never guilt-trips you, with the home screen and Scout waving" loading="lazy"><img class="tilt" src="img/shots/focusdash-breakdown.jpg" alt="FocusDash: Too big to start? Now it's 5 tiny steps" loading="lazy"></div>
+      <div class="ph"><img src="img/focusdash-onboarding.jpg" alt="All 23 FocusDash onboarding screens, from welcome to home tour" loading="lazy"></div>
+      <p class="cap">The whole onboarding, as shipped.</p>
+    </div>
+  </div>
+</article>
+
+<article class="case c-pay flip band">
+  <div class="wrap cgrid">
+    <div class="txt rv">
+      <div class="top"><img src="img/icons/calmly.jpg" alt="Calmly for Dogs icon"><div><h2>Paywalls that earn trust</h2><small>Calmly for Dogs · Baby Kick Counter · Manifest · FocusDash</small></div></div>
+      <p class="lead" style="margin-top:0">Pricing is design too. These are real experiments with real money, including the ones I took back.</p>
+      <div class="lbl">What I did</div>
+      <ol class="dec">
+        <li><details open><summary><h3>Calmly: show what's premium before the tap</h3></summary><p>Premium tags on tracks meant no surprise paywall mid-tap. I added a lifetime offer after the main paywall closes, for people who don't want a subscription, and removed a discount that appeared before anyone had heard a track.</p></details></li>
+        <li><details><summary><h3>Baby Kick Counter: freemium to hard paywall</h3></summary><p>The free tier covered everything, so nobody paid. A hard paywall works here because expecting parents look for a kick counter on purpose. It wouldn't fit a tool people need to try first.</p></details></li>
+        <li><details><summary><h3>Then I pulled back</h3></summary><p>In Manifest I removed a discounted lifetime paywall. In FocusDash, lifetime shows once per person, after real progress. Offers help when they're rare and fair.</p></details></li>
+      </ol>
+      <div class="learn"><b>What I learned:</b> the same pattern can lift revenue in one app and erode trust in another. The audience decides, not the pattern.</div>
+    </div>
+    <div class="vis rv">
+      <figure class="chart pre" id="chart" style="margin:0">
+        <h3>Revenue per month, before and after</h3>
+        <p style="margin:4px 0 0;font-size:14px;color:#4b4e85">Midpoints of the ranges, rounded</p>
+        <div class="bars" id="bars"></div>
+        <div class="axis"><span>$0</span><span>$250</span><span>$500</span></div>
+        <div class="key"><span><i style="background:#b6b8da"></i>Before</span><span><i style="background:var(--blue)"></i>After</span></div>
+      </figure>
+      <div><div class="trio" id="calmly-shots"><img class="tilt" src="img/shots/sim-calmly-1.jpg" alt="Calmly welcome: a sleeping purple puppy in headphones, Help your doggo relax with calming melodies" loading="lazy"><img class="tilt" src="img/shots/sim-calmly-2.jpg" alt="Calmly main paywall: Get Premium, yearly and monthly plans" loading="lazy"><img class="tilt" src="img/shots/sim-calmly-3.jpg" alt="Calmly lifetime offer shown after the main paywall closes" loading="lazy"></div><p class="cap">Calmly for Dogs: welcome, the main paywall, and the lifetime offer that appears when it closes. Captured from the live build.</p></div>
+    </div>
+  </div>
+</article>
+
+<section class="band chars" id="characters">
+  <div class="wrap">
+    <div class="section-head rv"><div><span class="no">02 · Characters</span><h2>Mascots <span class="it">with rules</span></h2></div><p class="lead">Two characters for two awkward jobs. Each has a personality written down, so every screen and message sounds like the same friend. Tap them to hear lines from the apps.</p></div>
+    <div class="cast rv">
+      <div class="who milo">
+        <button class="pal" id="milo" aria-label="Tap Milo to see another reaction"><img src="img/mascots/milo-happy.png" alt="Milo, happy"></button>
+        <div><h3>Milo, from Bloop</h3><p>Your gut, as a friend. Mint green, a glowing golden belly, sprout leaves. Cheeky but never shaming.</p><div class="bubble" aria-live="polite"><span id="milo-say">"Look at you being consistent. Iconic."</span></div><p class="tapme">Tap Milo for another line</p></div>
+      </div>
+      <div class="who scout">
+        <button class="pal" id="scout" aria-label="Tap Scout to see another reaction"><img src="img/mascots/scout-fox_tiny_win.png" alt="Scout the fox, waving"></button>
+        <div><h3>Scout, from FocusDash</h3><p>A fox who keeps your streak safe, celebrates tiny wins and never guilt-trips you for a bad day.</p><div class="bubble" aria-live="polite"><span id="scout-say">"Enough is a full sentence. You hit it."</span></div><p class="tapme">Tap Scout for another line</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="range">
+  <div class="wrap">
+    <div class="section-head rv"><div><span class="no">03 · Range</span><h2>Every product gets <span class="it">its own look</span></h2></div><p class="lead">I don't reuse one style. Each app starts with research into its category and its people, then gets a visual language that fits: a night sky for bedtime, graph paper for a fertility chart, a sports front page for a football game. Drag to explore.</p></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Gallery of app designs, use arrow keys to move"></div>
+    <div class="gnav"><div class="bar3"><i id="gbar"></i></div><button class="gbtn" id="prev" aria-label="Previous designs">←</button><button class="gbtn" id="next" aria-label="Next designs">→</button></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head rv"><div><span class="no">04 · Web</span><h2>And <span class="it">on the web</span></h2></div><p class="lead">The marketing sites for Manifest, designed and built by me: a landing page that sends people to the stores, and a content site with 49 guides that brings people in from search.</p></div>
+    <div class="sites rv">
+      <a class="site" href="https://themanifestapp.com" data-cursor="Visit"><div class="bar2"><i></i><i></i><i></i><span>themanifestapp.com</span></div><div class="shot"><img src="img/shots/web-manifest.jpg" alt="The Manifest app website hero: Manifest your dream life in just 5 minutes a day" loading="lazy"></div><div class="t"><h3>The Manifest app</h3><p>Landing page with live reviews, an interactive tour of the app's six tools and guided audio.</p></div></a>
+      <a class="site" href="https://thelawofattractionapp.com" data-cursor="Visit"><div class="bar2"><i></i><i></i><i></i><span>thelawofattractionapp.com</span></div><div class="shot"><img src="img/shots/web-loa.jpg" alt="Law of Attraction website hero: Manifest the life you want, one calm practice at a time" loading="lazy"></div><div class="t"><h3>Law of Attraction journal</h3><p>Guides on manifestation, affirmations and vision boards, organised by topic, each leading to the app.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="all" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head rv"><div><span class="no">05 · Everything</span><h2>Every app <span class="it">I've made</span></h2></div><p class="lead">Productivity, health, parenting, sleep, pets, money, AI tools, a game and a community platform. Every icon is an app I took from idea to build on my own.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter apps by category"></div>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<section class="band process" id="process">
+  <div class="wrap">
+    <div class="section-head rv"><div><span class="no">06 · Process</span><h2>How I <span class="it">work</span></h2></div><p class="lead">Light process, written decisions, and AI in every step. The judgment stays with me.</p></div>
+    <div class="steps rv">
+      <div><h3>Find the real problem</h3><p>I count what people say instead of guessing: app reviews sorted by theme, competitor teardowns, product data. "38 of 50 recent reviews are about the paywall" settles a debate fast.</p></div>
+      <div><h3>Write the decision down</h3><p>Every app starts with a decision log: each choice with its evidence, expected impact, assumptions and how to check it. Clear enough for anyone, or any AI tool, to build from.</p></div>
+      <div><h3>Prototype in code</h3><p>I explore screens as working variants, not static files, and choose from the real thing. Then I ship it myself, built with AI, to both stores.</p></div>
+      <div><h3>Measure and adjust</h3><p>A control room I built tracks downloads, revenue, ratings and rankings every day. When the numbers say I was wrong, I change course.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band about">
+  <div class="wrap cgrid rv">
+    <div>
+      <span class="no">07 · About</span>
+      <h2>A designer <span class="it">who ships</span></h2>
+      <p class="lead">I started as a developer and kept getting pulled into the decisions that mattered more than the code: what to build, for whom, and why someone would come back. Today I do both, and I think that makes me a better designer. I know what's cheap to try, and I can ship it the same day.</p>
+    </div>
+    <div class="learn" style="margin:0">
+      <p style="margin-bottom:10px"><b>What I bring</b></p>
+      <ul>
+        <li>Interaction design for apps used many times a day</li>
+        <li>Onboarding, activation and pricing in self-serve apps</li>
+        <li>Brand, characters, motion and design systems in code</li>
+        <li>Shipping to the App Store and Play Store, every release</li>
+        <li>Flutter, Swift, React and Next.js, with AI throughout</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div><h2>Let's make something people <span class="it">come back to.</span></h2><p style="margin-top:16px">Based in India (UTC+5:30). I work async and in writing by default.</p></div>
+    <div class="contact">
+      <button class="copy" id="copy" data-cursor="Copy">Copy my email</button>
+      <a href="mailto:japanjoshi1234@gmail.com">japanjoshi1234@gmail.com</a>
+      <a href="https://linkedin.com/in/japan-joshi-45224b129">linkedin.com/in/japan-joshi-45224b129</a>
+      <a href="https://github.com/japanjoshi">github.com/japanjoshi</a>
+    </div>
+  </div>
+  <img class="peek" src="img/mascots/milo-loving.png" alt="" aria-hidden="true">
+</footer>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine=matchMedia('(pointer:fine)').matches;
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const N={manifest:'Manifest',bloop:'Bloop',focusdash:'FocusDash',calmly:'Calmly',phonesense:'PhoneSense',tailtab:'Tailtab',coverline:'Coverline',babysleeplog:'Baby Sleep Log',kickwise:'Kickwise',babykick:'Baby Kick Counter',myjesus:'My Jesus',debut:'Debut',splitsnap:'SplitSnap',storagecleaner:'Storage Cleaner',teamhappiness:'Team Happiness',studybeats:'Study Beats',viralthumbnail:'Viral Thumbnail',weightmate:'Weight Mate',whirl:'Whirl',catsounds:'Cat Sounds',catmusic:'Cat Music',babysleepmusic:'Baby Sleep Music',meditation:'Meditation Music',reprogram:'Reprogram',moneyreprogram:'Money Reprogram',quitdrinking:'Quit Drinking'};
+  const CAT={'Habits & focus':['manifest','focusdash','phonesense','studybeats','reprogram','moneyreprogram','whirl'],'Health':['bloop','coverline','weightmate','quitdrinking','meditation'],'Parents & babies':['kickwise','babykick','babysleeplog','babysleepmusic'],'Pets':['calmly','tailtab','catsounds','catmusic'],'Tools, faith & play':['myjesus','debut','splitsnap','storagecleaner','viralthumbnail','teamhappiness']};
+  const ic=k=>`img/icons/${k}.jpg`;
+  const CASE={manifest:'.c-manifest',bloop:'.c-bloop',focusdash:'.c-focus',calmly:'.c-pay'};
+  const go=el=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+
+  const home=['phonesense','tailtab','coverline','babysleeplog','kickwise','myjesus','debut','splitsnap','storagecleaner','teamhappiness','studybeats','whirl','viralthumbnail','weightmate','babykick','catsounds'];
+  $('#home').innerHTML=home.map((k,i)=>`<button class="app" data-k="${k}" data-cursor="Find" style="--i:${i}"><img src="${ic(k)}" alt=""><span>${N[k]}</span></button>`).join('');
+  $('#dock').innerHTML=['manifest','bloop','focusdash','calmly'].map((k,i)=>`<a href="#work" data-k="${k}" data-cursor="Open" style="--i:${16+i}" aria-label="${N[k]} case study"><img src="${ic(k)}" alt=""></a>`).join('');
+
+  const pad=n=>String(n).padStart(2,'0');const tick=()=>{const d=new Date();$('#clock').textContent=`${d.getHours()}:${pad(d.getMinutes())}`};tick();setInterval(tick,30000);
+
+  const scr=$('#screen'),stage=$('.stage'),hero=$('.hero');
+  if(!reduce&&fine){
+    hero.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;scr.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;scr.style.setProperty('--gx',`${x*60}%`)});
+    hero.addEventListener('pointerleave',()=>{scr.style.transform=''});
+  }
+
+  const rs=$$('#rot span');let ri=0;
+  if(!reduce)setInterval(()=>{rs[ri].classList.remove('on');ri=(ri+1)%rs.length;rs[ri].classList.add('on')},2400);
+
+  const mqItems=Object.keys(N).map(k=>`<div><img src="${ic(k)}" alt="">${N[k]}</div>`).join('');
+  $('#mq').innerHTML=mqItems+mqItems;
+
+  const cur=$('#cur');
+  if(fine){
+    let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+    addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+    const loop=()=>{cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.translate=`${cx}px ${cy}px`;requestAnimationFrame(loop)};loop();
+    document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-cursor],.gal');if(t){cur.classList.add('big');cur.textContent=t.dataset.cursor||'Drag'}});
+    document.addEventListener('pointerout',e=>{const t=e.target.closest('[data-cursor],.gal');if(t&&!t.contains(e.relatedTarget)){cur.classList.remove('big');cur.textContent=''}});
+  }
+
+  const prog=$('#prog'),links=$$('nav a');
+  const onScroll=()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const secObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  ['work','characters','range','process','contact'].forEach(id=>{const s=document.getElementById(id);if(s)secObs.observe(s)});
+
+  const fmt=n=>n.toLocaleString('en-US');
+  const count=el=>{const end=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(reduce||end<10){el.textContent=pre+fmt(end)+suf;return}const t0=performance.now(),d=1400;const st=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(Math.round(end*e))+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+
+  const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.classList.add('in');el.querySelectorAll('[data-count]').forEach(count);if(el.querySelector('#chart'))setTimeout(()=>$('#chart').classList.remove('pre'),250);rvObs.unobserve(el)}),{threshold:.1});
+  $$('.rv').forEach(el=>rvObs.observe(el));
+  const heroObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$('.figs [data-count]').forEach(count);heroObs.disconnect()}});heroObs.observe($('.figs'));
+  setTimeout(()=>{$$('.rv').forEach(el=>el.classList.add('in'));$('#chart').classList.remove('pre')},6000);
+
+  if(!reduce&&fine){
+    document.addEventListener('pointermove',e=>{const t=e.target.closest('.tilt');if(!t||document.querySelector('.gal.drag'))return;const r=t.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.02)`});
+    document.addEventListener('pointerout',e=>{const t=e.target.closest('.tilt');if(t&&!t.contains(e.relatedTarget))t.style.transform=''});
+  }
+
+  const MILO=[['happy','"Look at you being consistent. Iconic."'],['sarcastic','"Psst. Your daily check-in called."'],['thinking','"Oh, we\'re ghosting our gut now? Interesting."'],['celebrating','"Seven days?! Who even ARE you?"'],['loving','"Thanks for checking in. I\'m here with you."']];
+  const SCOUT=[['fox_tiny_win','"Enough is a full sentence. You hit it."'],['paywall_mascot','"Another win in the books. Rest is allowed."'],['save_your_journey','"Afternoon slump is normal. Pick the smallest quest and start messy."'],['fox_tiny_win','"A tiny win today keeps the week alive."']];
+  const pal=(btn,say,list,path,name)=>{let i=0;btn.addEventListener('click',()=>{i=(i+1)%list.length;const [p,l]=list[i];const img=btn.querySelector('img');img.src=path(p);img.alt=name;say.style.opacity=0;setTimeout(()=>{say.textContent=l;say.style.opacity=1},160);btn.classList.remove('boing');void btn.offsetWidth;if(!reduce)btn.classList.add('boing')})};
+  pal($('#milo'),$('#milo-say'),MILO,p=>`img/mascots/milo-${p}.png`,'Milo');
+  pal($('#scout'),$('#scout-say'),SCOUT,p=>`img/mascots/scout-${p}.png`,'Scout the fox');
+  [...MILO.map(m=>`img/mascots/milo-${m[0]}.png`),...SCOUT.map(m=>`img/mascots/scout-${m[0]}.png`)].forEach(s=>{const im=new Image();im.src=s});
+
+  const G=[['phonesense','phonesense-1','PhoneSense','A night sky for the hour after bedtime. One slow breath before the app opens.'],['coverline','coverline-1','Coverline','Graph paper for a temperature chart that stays yours.'],['debut','debut-1','Debut','A football life game told as a sports paper front page.'],['myjesus','myjesus-1','My Jesus','Quiet paper and a gospel serif. Answers only from His words.'],['tailtab','tailtab-1','Tailtab','Is a dose due, for whom, and did I give it? Answered in two seconds.'],['kickwise','kickwise-1','Kickwise','A warm, gentle kick counter for expecting parents.'],['babysleeplog','sleeplog-1','Baby Sleep Log','Warm and dark, easy on tired eyes at night.'],['splitsnap','splitsnap-1','SplitSnap','Snap a receipt, split it in seconds.'],['focusdash','focusdash-streaks','FocusDash','Streaks that forgive, with Scout on your side.'],['phonesense','phonesense-2','PhoneSense','The pause, explained in three calm steps.']];
+  const gal=$('#gal'),gbar=$('#gbar');
+  gal.innerHTML=G.map(([i,s,n,d])=>`<figure><img class="s tilt" src="img/shots/${s}.jpg" alt="${n} App Store screen" loading="lazy" draggable="false"><figcaption><img src="${ic(i)}" alt=""><div><b>${n}</b><span>${d}</span></div></figcaption></figure>`).join('');
+  const step=dir=>{const f=gal.querySelector('figure');gal.scrollBy({left:dir*(f.offsetWidth+20),behavior:reduce?'auto':'smooth'})};
+  $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+  gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+  const gUpd=()=>{const m=gal.scrollWidth-gal.clientWidth;const w=Math.min(100,gal.clientWidth/gal.scrollWidth*100);gbar.style.width=w+'%';gbar.style.translate=(m>0?gal.scrollLeft/m*(100/w-1)*100:0)+'% 0'};
+  gal.addEventListener('scroll',gUpd,{passive:true});addEventListener('resize',gUpd);addEventListener('load',gUpd);gUpd();
+  let dn=false,sx=0,sl=0;
+  gal.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=gal.scrollLeft;gal.classList.add('drag')});
+  addEventListener('pointermove',e=>{if(dn)gal.scrollLeft=sl-(e.clientX-sx)});
+  addEventListener('pointerup',()=>{if(dn){dn=false;gal.classList.remove('drag')}});
+
+  const all=Object.values(CAT).flat();
+  $('#wall').innerHTML=all.map(k=>`<div class="app" data-k="${k}"><img src="${ic(k)}" alt="" loading="lazy"><span>${N[k]}</span></div>`).join('');
+  const cats=['All',...Object.keys(CAT)];
+  $('#chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==='All'}">${c} <span style="opacity:.6">${c==='All'?all.length:CAT[c].length}</span></button>`).join('');
+  const setFilter=c=>{$$('.chip').forEach((b,i)=>b.setAttribute('aria-pressed',String(cats[i]===c)));$$('.wall .app').forEach(a=>a.classList.toggle('dim',c!=='All'&&!CAT[c].includes(a.dataset.k)))};
+  $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setFilter(cats[$$('.chip').indexOf(b)])});
+
+  $('#home').addEventListener('click',e=>{const b=e.target.closest('.app');if(!b)return;const el=$(`.wall .app[data-k="${b.dataset.k}"]`);setFilter('All');el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
+  $('#dock').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go($(CASE[a.dataset.k]))});
+
+  const data=[{n:'Calmly for Dogs',f:165,t:475,fl:'$150–180',tl:'$450–500'},{n:'Baby Kick Counter',f:4,t:300,fl:'almost $0',tl:'$300+'}];
+  $('#bars').innerHTML=data.map(d=>`<div class="bar"><div class="lab"><span>${d.n}</span><span>${d.tl}</span></div><div class="track" role="img" aria-label="${d.n}: from ${d.fl} to ${d.tl} a month"><div class="to" style="width:${d.t/5}%"></div><div class="from" style="width:${Math.max(d.f/5,1.2)}%"></div><em style="left:calc(${d.t/5}% - 10px)">${d.tl}</em></div><div style="font-size:14px;color:#4b4e85;margin-top:8px">Before: ${d.fl} a month</div></div>`).join('');
+
+  $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText('japanjoshi1234@gmail.com');b.textContent='Copied ✓'}catch(e){b.textContent='japanjoshi1234@gmail.com'}setTimeout(()=>{b.textContent='Copy my email'},2200)});
+}
+</script>
+</body>
+</html>
