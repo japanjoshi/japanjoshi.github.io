@@ -193,6 +193,24 @@ nav a:hover,nav a.on{opacity:1}
 .wall .app.dim{opacity:.15;scale:.9}
 .wall .app.flash img{animation:flash 1.1s var(--ease) 2}
 @keyframes flash{50%{scale:1.2;box-shadow:0 0 0 6px var(--peach)}}
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.words figure{margin:0;background:var(--blue);color:#fff;border-radius:24px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:18px;transition:translate .3s var(--ease)}
+.words figure:hover{translate:0 -4px}
+.words blockquote{margin:0;font:400 clamp(21px,2.1vw,27px)/1.3 "Instrument Serif",serif;font-style:italic}
+.words blockquote::before{content:"\201C";display:block;font:800 54px/0.6 "Schibsted Grotesk";color:var(--peach);margin-bottom:10px}
+.words figcaption{margin-top:auto;font-size:14.5px;opacity:.85}
+.words figcaption b{display:block;font-size:16px;opacity:1;color:var(--peach)}
+.reviews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.reviews figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:translate .3s var(--ease),border-color .3s}
+.reviews figure:hover{translate:0 -4px;border-color:var(--num)}
+.reviews .stars{color:#f5a623;letter-spacing:2px;font-size:15px}
+.reviews h3{font-size:16.5px;margin:0}
+.reviews blockquote{margin:0;color:var(--soft);font-size:15px}
+.reviews figcaption{margin-top:auto;font-size:13.5px;color:var(--soft)}
+.reviews figcaption b{color:var(--ink);font-weight:600}
+.rsrc{margin-top:16px;font-size:13.5px;color:var(--soft)}
+@media (max-width:900px){.words{grid-template-columns:1fr}.reviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.reviews{grid-template-columns:1fr}}
 .process{background:var(--panel)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
 .steps div{background:var(--bg);border-radius:20px;padding:20px;border:1px solid var(--line);transition:translate .3s var(--ease),border-color .3s}
@@ -226,7 +244,7 @@ footer:hover .peek{translate:0 -24px}
 </head>
 <body>
 <div class="cur" id="cur"></div>
-<nav><div class="wrap"><b><i>JJ</i>Japan Joshi</b><a href="#work">Work</a><a href="#characters" class="h">Characters</a><a href="#range" class="h">Range</a><a href="#process" class="h">Process</a><a href="#contact">Contact</a></div><div class="prog" id="prog"></div></nav>
+<nav><div class="wrap"><b><i>JJ</i>Japan Joshi</b><a href="#work">Work</a><a href="#characters" class="h">Characters</a><a href="#range" class="h">Range</a><a href="#process" class="h">Process</a><a href="#words" class="h">Kind words</a><a href="#contact">Contact</a></div><div class="prog" id="prog"></div></nav>
 
 <header class="hero band">
   <div class="wrap">
@@ -415,10 +433,27 @@ footer:hover .peek{translate:0 -24px}
   </div>
 </section>
 
+<section class="band" id="words">
+  <div class="wrap">
+    <div class="section-head rv"><div><span class="no">07 · Kind words</span><h2>From the people <span class="it">I build with</span></h2></div><p class="lead">Two from the teams I've built products with, and a few from the people who use them, quoted as they wrote them on the App Store.</p></div>
+    <div class="words rv">
+      <figure><blockquote>From the first insight to the final build, Japan has been the backbone of FocusDash. A huge part of its success comes from him.</blockquote><figcaption><b>Dhruvil Thaker</b>FocusDash</figcaption></figure>
+      <figure><blockquote>Japan has been with us since the very start of Exceptional App Studios. From design to development, he has always owned the work, and he has always delivered.</blockquote><figcaption><b>Exceptional App Studios</b>Manifest, Calmly for Dogs, Study Music, Sleep Music and more</figcaption></figure>
+    </div>
+    <div class="reviews rv">
+      <figure><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h3>Love this app!!!</h3><blockquote>"I tried a couple of others but had to delete them because they just couldn't compare. So glad I found this one again!"</blockquote><figcaption><b>Bradlified</b> · Manifest, App Store</figcaption></figure>
+      <figure><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h3>Was not expecting such a great interface!</h3><blockquote>"Vision boards, affirmations, goals, and a good walk-through guide. Vibrations with each affirmations are an unexpected plus."</blockquote><figcaption><b>Flii3nyx3</b> · Manifest, App Store</figcaption></figure>
+      <figure><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h3>Awesome app</h3><blockquote>"I love this app it has helped me to just be still and breath!"</blockquote><figcaption><b>HLee9901</b> · Manifest, App Store</figcaption></figure>
+      <figure><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><h3>Amazing</h3><blockquote>"The best app to keep you visualizing, affirming and seeing your goals in action."</blockquote><figcaption><b>MillionaireBella</b> · Manifest, App Store</figcaption></figure>
+    </div>
+    <p class="rsrc">Manifest is rated 4.7 from 368 ratings on the US App Store, and Focus: Lofi Study Music 4.7 from 50.</p>
+  </div>
+</section>
+
 <section class="band about">
   <div class="wrap cgrid rv">
     <div>
-      <span class="no">07 · About</span>
+      <span class="no">08 · About</span>
       <h2>A designer <span class="it">who ships</span></h2>
       <p class="lead">I started as a developer and kept getting pulled into the decisions that mattered more than the code: what to build, for whom, and why someone would come back. Today I do both, and I think that makes me a better designer. I know what's cheap to try, and I can ship it the same day.</p>
     </div>
